@@ -1,17 +1,42 @@
-# my_movie_list
+# MyMovieList<3>
 
-A new Flutter project.
+Aplikasi katalog film pribadi berbasis Flutter yang digunakan untuk mencatat dan mengelola film yang telah ditonton.
 
-## Getting Started
+# Identitas Pengembang #
 
-This project is a starting point for a Flutter application.
+- Nama: Amelia Amanda
+- NIM: 103082400039
+- Program Studi: S1 Rekayasa Perangkat Lunak
+- Universitas: Telkom University Surabaya
 
-A few resources to get you started if this is your first Flutter project:
+# Fitur Utama #
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+1. Beranda dan statistik film.
+2. Daftar film dan filter berdasarkan genre.
+3. Tambah, lihat, edit, dan hapus film (CRUD).
+4. Pengelolaan data menggunakan GetX.
+5. Pengambilan foto menggunakan kamera sebagai poster film.
+6. Halaman profil pengguna.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+# Teknologi yang Digunakan #
+
+- Flutter
+- Dart
+- GetX
+- Camera Package
+- Flutter Test
+
+# Screenshot Aplikasi #
+
+Screenshot aplikasi dapat dilihat pada folder `docs/screenshots`.
+
+# Cara Menjalankan Aplikasi #
+
+1. Clone repository.
+2. Buka folder project.
+3. Jalankan `flutter pub get`.
+4. Jalankan `flutter run -d chrome`.
+
+# Credit #
+
+Project ini dibuat untuk memenuhi tugas Ujian Tengah Semester mata kuliah Pemrograman Perangkat Bergerak.
