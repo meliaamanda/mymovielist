@@ -1,7 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import 'dart:convert';
 import '../controllers/film_controller.dart';
 import '../utils/statistik.dart';
 
@@ -255,11 +254,28 @@ class BerandaPage extends StatelessWidget {
                                     borderRadius:
                                         BorderRadius.circular(12),
                                   ),
-                                  child: const Icon(
-                                    Icons.movie,
-                                    size: 45,
-                                    color: Color(0xFFE88BAA),
+                                 child: film.posterPath != null
+                              ? ClipRRect(
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: Image.memory(
+                                    base64Decode(film.posterPath!),
+                                    width: double.infinity,
+                                    height: double.infinity,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return const Icon(
+                                        Icons.movie,
+                                        size: 45,
+                                        color: Color(0xFFE88BAA),
+                                      );
+                                    },
                                   ),
+                                )
+                              : const Icon(
+                                  Icons.movie,
+                                  size: 45,
+                                  color: Color(0xFFE88BAA),
+                                ),
                                 ),
                               ),
                               const SizedBox(height: 10),
