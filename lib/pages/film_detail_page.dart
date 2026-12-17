@@ -99,23 +99,37 @@ class FilmDetailPage extends StatelessWidget {
                 ],
               ),
               child: film.posterPath != null
-                  ? ClipRRect(
-                      borderRadius: BorderRadius.circular(20),
-                      child: film.posterPath!.startsWith('data:image')
-                        ? Image.memory(
-                            base64Decode(film.posterPath!.split(',').last),
-                            fit: BoxFit.cover,
-                          )
-                        : Image.network(
-                            film.posterPath!,
-                            fit: BoxFit.cover,
-                          )
-                    )
-                  : const Icon(
-                      Icons.movie,
-                      size: 90,
-                      color: Color(0xFFE88BAA),
-                    ),
+    ? ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: film.posterPath!.startsWith('data:image')
+            ? Image.memory(
+                base64Decode(film.posterPath!.split(',').last),
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return const Icon(
+                    Icons.movie,
+                    size: 90,
+                    color: Color(0xFFE88BAA),
+                  );
+                },
+              )
+            : Image.network(
+                film.posterPath!,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return const Icon(
+                    Icons.movie,
+                    size: 90,
+                    color: Color(0xFFE88BAA),
+                  );
+                },
+              ),
+      )
+    : const Icon(
+        Icons.movie,
+        size: 90,
+        color: Color(0xFFE88BAA),
+      ),
             ),
 
             const SizedBox(height: 22),
