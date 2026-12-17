@@ -1,5 +1,4 @@
 import 'package:my_movie_list/models/film.dart';
-import 'package:my_movie_list/utils/statistik.dart';
 
 // Menghitung rata-rata rating seluruh film
 double hitungRataRating(List<Film> daftarFilm) {
