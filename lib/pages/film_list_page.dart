@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../controllers/film_controller.dart';
 import '../widgets/kartu_film.dart';
 import '../widgets/chip_filter.dart';

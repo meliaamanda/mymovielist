@@ -8,6 +8,7 @@ class FilmController extends GetxController {
 
   // Menyimpan genre yang sedang dipilih
   final RxString filterGenre = ''.obs;
+  final RxString kataKunci = ''.obs;
 
   // Mengambil daftar film sesuai filter genre
   List<Film> get filmTerfilter {
@@ -52,12 +53,18 @@ class FilmController extends GetxController {
     filterGenre.value = genre;
   }
 
+  void cariFilmDenganJudul(String keyword) {
+     kataKunci.value = keyword;
+  }
+
   // Mengambil data film berdasarkan ID
-  Film? cariFilm(String id) {
-    try {
-      return daftarFilm.firstWhere((film) => film.id == id);
-    } catch (e) {
+    Film? cariFilm(String id) {
+      for (final film in daftarFilm) {
+        if (film.id == id) {
+          return film;
+        }
+      }
+
       return null;
     }
-  }
 }
