@@ -84,24 +84,6 @@ class BerandaPage extends StatelessWidget {
                               fontSize: 14,
                             ),
                           ),
-                          const Spacer(),
-                          Row(
-                            children: [
-                              const Icon(
-                                Icons.movie_creation_outlined,
-                                color: Colors.white,
-                                size: 25,
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                '$jumlahFilm film tersimpan',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
                         ],
                       ),
                     ),
@@ -258,7 +240,7 @@ class BerandaPage extends StatelessWidget {
                               ? ClipRRect(
                                   borderRadius: BorderRadius.circular(12),
                                   child: Image.memory(
-                                    base64Decode(film.posterPath!),
+                                    base64Decode(film.posterPath!.split(',').last),
                                     width: double.infinity,
                                     height: double.infinity,
                                     fit: BoxFit.cover,
