@@ -1,7 +1,6 @@
-
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/models/film.dart';
-import '../lib/utils/statistik.dart';
+import 'package:my_movie_list/models/film.dart';
+import 'package:my_movie_list/utils/statistik.dart';
 
 // Membuat data film untuk kebutuhan pengujian
 Film buatFilm({
