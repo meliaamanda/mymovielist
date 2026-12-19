@@ -9,6 +9,8 @@ class FilmController extends GetxController {
   // Menyimpan genre yang sedang dipilih
   final RxString filterGenre = ''.obs;
   final RxString kataKunci = ''.obs;
+  // Menyimpan metode pengurutan film
+  final RxString urutanFilm = 'Terbaru'.obs;
 
   // Mengambil daftar film sesuai filter genre
   List<Film> get filmTerfilter {
@@ -67,4 +69,22 @@ class FilmController extends GetxController {
 
       return null;
     }
+
+    // Mengganti metode pengurutan film
+      void gantiUrutan(String urutan) {
+        urutanFilm.value = urutan;
+      }
+
+      // Mengurutkan daftar film
+      List<Film> get filmTerurut {
+        final hasil = daftarFilm.toList();
+
+        if (urutanFilm.value == 'Rating Tertinggi') {
+          hasil.sort((a, b) => b.rating.compareTo(a.rating));
+        } else {
+          hasil.sort((a, b) => b.tglTonton.compareTo(a.tglTonton));
+        }
+
+        return hasil;
+      }
 }

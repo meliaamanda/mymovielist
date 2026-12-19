@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/film_controller.dart';
@@ -78,17 +79,65 @@ class FilmListPage extends StatelessWidget {
 
           const SizedBox(height: 10),
 
+          // Pilihan pengurutan film
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Obx(() {
+              return Row(
+                children: [
+                  const Icon(
+                    Icons.sort,
+                    color: Color(0xFF754455),
+                  ),
+                  const SizedBox(width: 8),
+                  const Text(
+                    'Urutkan:',
+                    style: TextStyle(
+                      color: Color(0xFF754455),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: DropdownButton<String>(
+                      value: controller.urutanFilm.value,
+                      isExpanded: true,
+                      underline: const SizedBox(),
+                      items: const [
+                        DropdownMenuItem(
+                          value: 'Terbaru',
+                          child: Text('Tanggal Terbaru'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'Rating Tertinggi',
+                          child: Text('Rating Tertinggi'),
+                        ),
+                      ],
+                      onChanged: (value) {
+                        if (value != null) {
+                          controller.gantiUrutan(value);
+                        }
+                      },
+                    ),
+                  ),
+                ],
+              );
+            }),
+          ),
+
+          const SizedBox(height: 10),
+
           // Daftar film
           Expanded(
             child: Obx(() {
               final genreAktif = controller.filterGenre.value;
-              final semuaFilm = controller.daftarFilm.toList();
+              final semuaFilm = controller.filmTerurut;
 
               final daftarFilm = genreAktif.isEmpty
                   ? semuaFilm
                   : semuaFilm
-                        .where((film) => film.genre == genreAktif)
-                        .toList();
+                      .where((film) => film.genre == genreAktif)
+                      .toList();
 
               if (daftarFilm.isEmpty) {
                 return Center(
@@ -136,12 +185,16 @@ class FilmListPage extends StatelessWidget {
 
                     // Klik untuk melihat detail
                     onTap: () {
-                      Get.to(() => FilmDetailPage(filmId: film.id));
+                      Get.to(
+                        () => FilmDetailPage(filmId: film.id),
+                      );
                     },
 
                     // Tekan lama untuk edit
                     onLongPress: () {
-                      Get.to(() => FilmEditPage(filmId: film.id));
+                      Get.to(
+                        () => FilmEditPage(filmId: film.id),
+                      );
                     },
 
                     // Klik dua kali untuk hapus
@@ -202,7 +255,6 @@ class FilmListPage extends StatelessWidget {
             mainButton: TextButton(
               onPressed: () {
                 Get.closeCurrentSnackbar();
-
                 Get.dialog(const FilmAddDialog());
               },
               child: const Text(

@@ -36,7 +36,7 @@ class _ProfilPageState extends State<ProfilPage> {
   void _simpanProfil() {
     if (_formKey.currentState!.validate()) {
       Get.snackbar(
-        'Profil Berhasil Disimpan! 🎀',
+        'Profil Berhasil Disimpan! ',
         'Data profil kamu berhasil disimpan.',
         backgroundColor: const Color(0xFFF4B6C8),
         colorText: const Color(0xFF754455),
