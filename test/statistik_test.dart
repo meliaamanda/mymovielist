@@ -1,3 +1,4 @@
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:my_movie_list/models/film.dart';
 import 'package:my_movie_list/utils/statistik.dart';
@@ -50,6 +51,25 @@ void main() {
 
       expect(hitungRataRating(daftarFilm), 8.17);
     });
+
+    test('Membulatkan rata-rata rating menjadi dua angka desimal', () {
+      final daftarFilm = [
+        buatFilm(
+          id: '1',
+          judul: 'Film A',
+          genre: 'Drama',
+          rating: 8.0,
+        ),
+        buatFilm(
+          id: '2',
+          judul: 'Film B',
+          genre: 'Comedy',
+          rating: 8.016,
+        ),
+      ];
+
+      expect(hitungRataRating(daftarFilm), 8.01);
+    });
   });
 
   // Pengujian fungsi genreTerbanyak
@@ -77,6 +97,25 @@ void main() {
           judul: 'Frozen',
           genre: 'Comedy',
           rating: 8.5,
+        ),
+      ];
+
+      expect(genreTerbanyak(daftarFilm), 'Action');
+    });
+
+    test('Mengembalikan genre pertama jika jumlahnya sama', () {
+      final daftarFilm = [
+        buatFilm(
+          id: '1',
+          judul: 'Film A',
+          genre: 'Action',
+          rating: 8.0,
+        ),
+        buatFilm(
+          id: '2',
+          judul: 'Film B',
+          genre: 'Drama',
+          rating: 9.0,
         ),
       ];
 
@@ -128,6 +167,28 @@ void main() {
       ];
 
       expect(filterFavorit(daftarFilm, 8.0), isEmpty);
+    });
+
+    test('Tetap memasukkan film dengan rating tepat pada batas minimum', () {
+      final daftarFilm = [
+        buatFilm(
+          id: '1',
+          judul: 'Film A',
+          genre: 'Action',
+          rating: 8.0,
+        ),
+        buatFilm(
+          id: '2',
+          judul: 'Film B',
+          genre: 'Drama',
+          rating: 7.9,
+        ),
+      ];
+
+      final hasil = filterFavorit(daftarFilm, 8.0);
+
+      expect(hasil.length, 1);
+      expect(hasil.first.judul, 'Film A');
     });
   });
 }

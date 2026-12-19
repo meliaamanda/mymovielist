@@ -178,7 +178,7 @@ class _FilmAddDialogState extends State<FilmAddDialog> {
                 ),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
-                  value: _genreTerpilih,
+                  initialValue: _genreTerpilih,
                   decoration: InputDecoration(
                     filled: true,
                     fillColor: Colors.white,
